@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPNOTEC.VIP | STRATEGIC INTERFACE</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=IBM+Plex+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* SHARP NEON PALETTE */
+            --neon-violet: #D300C5;
+            --neon-indigo: #7600EC;
+            --neon-blue: #00D4FF;
+            --neon-green: #00FF9D;
+            --neon-yellow: #FFE600;
+            --neon-orange: #FF6600;
+            --neon-red: #FF003C;
+            --neon-grey: #A0A0A0;
+            --neon-white: #FFFFFF;
+            --rose-gold: #E0BFB8;
+            --glass-black: rgba(10, 10, 12, 0.85);
+            
+            /* Layout */
+            --phone-width: 420px;
+            --phone-height: 850px;
+            --bezel-radius: 28px;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: radial-gradient(circle at 50% 50%, #0a0a0a 0%, #000000 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Rajdhani', sans-serif;
+            overflow: hidden;
+        }
+
+        /* --- SHARP BACKLIT DEVICE --- */
+        .device-frame {
+            width: var(--phone-width);
+            height: var(--phone-height);
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(30px) brightness(1.2);
+            -webkit-backdrop-filter: blur(30px) brightness(1.2);
+            border-radius: var(--bezel-radius);
+            position: relative;
+            box-shadow: 0 0 80px rgba(0, 0, 0, 0.9),
+                        inset 0 0 40px rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            transition: box-shadow 0.5s ease, border-color 0.5s ease;
+        }
+
+        /* --- TOP BEZEL --- */
+        .top-bezel {
+            height: 50px;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            flex-shrink: 0;
+            z-index: 10;
+        }
+
+        .speaker-grill {
+            width: 80px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 2px;
+        }
+        
+        /* LED Indicators */
+        .led-indicators {
+            position: absolute;
+            right: 25px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 8px;
+        }
+
+        .led-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--neon-white);
+            border-radius: 50%;
+            box-shadow: 0 0 12px currentColor;
+            animation: pulse 3s infinite ease-in-out;
+        }
+
+        .led-dot:nth-child(2) { animation-delay: 0.2s; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.8; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.8); }
+        }
+
+        /* --- SCREEN AREA --- */
+        .screen {
+            flex-grow: 1;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: inset 0 0 60px rgba(0,0,0,0.9);
+        }
+
+        /* Status Bar */
+        .status-bar {
+            height: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            color: rgba(255, 255, 255, 0.7);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            background: rgba(0,0,0,0.3);
+        }
+
+        /* Content Area */
+        .app-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px;
+            scrollbar-width: none;
+        }
+        
+        /* Header Logo with Animation Logic */
+        .header-logo {
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .logo-text {
+            font-size: 32px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+            display: inline-block;
+        }
+        
+        .logo-ip-1, .logo-v, .logo-ip-2 {
+            display: inline-block;
+            transition: color 0.4s ease, text-shadow 0.4s ease;
+        }
+        
+        .logo-notec {
+            color: white !important;
+            text-shadow: none !important;
+        }
+        
+        .header-tagline {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 10px;
+            color: var(--rose-gold);
+            margin-top: 8px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        /* --- CARD GRID --- */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+
+        /* Glass Cards with Corner Icons */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 16px;
+            padding: 20px;
+            min-height: 160px;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            overflow: hidden;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-5px);
+            border-color: rgba(255, 255, 255, 0.25);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.4);
+        }
+
+        /* Color Strip Top */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--card-color, white);
+            box-shadow: 0 0 15px var(--card-color, white);
+            transition: height 0.3s ease;
+        }
+
+        .glass-card:hover::before {
+            height: 6px;
+        }
+
+        /* Corner Icon Container */
+        .corner-icon {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 50px;
+            height: 50px;
+            background: var(--card-color);
+            border-bottom-left-radius: 16px;
+            border-top-right-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: -5px 5px 20px rgba(0,0,0,0.3);
+        }
+
+        .corner-icon i {
+            font-size: 18px;
+            color: rgba(0,0,0,0.9);
+            filter: brightness(0.9);
+        }
+
+        .card-content {
+            padding-right: 40px;
+        }
+
+        .card-title {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            line-height: 1.5;
+            color: rgba(255,255,255,0.7);
+        }
+
+        /* Special Black Glass Red Text Card */
+        .card-black-red {
+            background: rgba(0, 0, 0, 0.6);
+            border: 1px solid rgba(255, 0, 60, 0.3);
+        }
+        .card-black-red .card-title { color: var(--neon-red); text-shadow: 0 0 10px var(--neon-red); }
+        .card-black-red .card-desc { color: rgba(255, 100, 100, 0.8); }
+
+        /* --- DETAIL OVERLAY --- */
+        .detail-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(5, 5, 8, 0.95);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            z-index: 50;
+            transform: translateX(100%);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .detail-overlay.active {
+            transform: translateX(0);
+        }
+
+        .overlay-header {
+            padding: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .close-btn {
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+        .close-btn:hover { color: var(--neon-red); }
+
+        .overlay-title {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: white;
+            text-shadow: 0 0 15px rgba(255,255,255,0.3);
+        }
+
+        .overlay-body {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            color: #ddd;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .overlay-body h2 {
+            font-size: 20px;
+            color: var(--active-color, white);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            text-shadow: 0 0 10px var(--active-color);
+        }
+        
+        .overlay-body p { line-height: 1.7; font-size: 15px; margin-bottom: 20px; }
+        .overlay-body ul { padding-left: 20px; margin-bottom: 25px; }
+        .overlay-body li { margin-bottom: 10px; font-size: 14px; }
+
+        .highlight-box {
+            background: rgba(255,255,255,0.05);
+            border-left: 4px solid var(--active-color);
+            padding: 20px;
+            margin: 25px 0;
+            border-radius: 0 10px 10px 0;
+            font-size: 14px;
+        }
+
+        /* --- FOOTER --- */
+        .footer-link {
+            text-align: center;
+            padding: 20px 0;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 11px;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .footer-link a {
+            color: var(--neon-white);
+            text-decoration: none;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            transition: all 0.3s;
+            padding: 8px 15px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 20px;
+        }
+        
+        .footer-link a:hover {
+            background: rgba(255,255,255,0.1);
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="device-frame" id="device-frame">
+        
+        <div class="top-bezel">
+            <div class="speaker-grill"></div>
+            <div class="led-indicators">
+                <div class="led-dot" id="led-1"></div>
+                <div class="led-dot" id="led-2"></div>
+            </div>
+        </div>
+
+        <div class="screen">
+            
+            <div class="status-bar">
+                <span>IPNOTEC CORP</span>
+                <span id="clock">12:00</span>
+                <span>BLACKBERRY QNX</span>
+            </div>
+
+            <div class="app-content">
+                <div class="header-logo">
+                    <div class="logo-text">
+                        <span class="logo-ip-1" id="ip1">IP</span>
+                        <span class="logo-notec">NOTEC</span>
+                        <span class="logo-v">.</span>
+                        <span class="logo-ip-2" id="ip2">VIP</span>
+                    </div>
+                    <div class="header-tagline">STEP INTO THE FUTURE</div>
+                </div>
+
+                <div class="card-grid">
+                    
+                    <div class="glass-card card-black-red" onclick="openPhase('red')" style="--card-color: var(--neon-red)">
+                        <div class="corner-icon"><i class="fas fa-bullseye"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">ONE MINUTE PITCH</div>
+                            <div class="card-desc">Post-smartphone computing layer. Wrist-based, phoneless OS on QNX foundation.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('violet')" style="--card-color: var(--neon-violet)">
+                        <div class="corner-icon"><i class="fas fa-eye"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">VISION</div>
+                            <div class="card-desc">Reclaiming human attention from the notification economy. Intentional computing.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('indigo')" style="--card-color: var(--neon-indigo)">
+                        <div class="corner-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">TECHNOLOGY</div>
+                            <div class="card-desc">QNX Neutrino RTOS. Microkernel architecture. Mission-critical reliability.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('green')" style="--card-color: var(--neon-green)">
+                        <div class="corner-icon"><i class="fas fa-microchip"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">ARCHITECTURE</div>
+                            <div class="card-desc">4-layer stack: QNX core → Application services → Intent UI → Human Intent Engine.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('blue')" style="--card-color: var(--neon-blue)">
+                        <div class="corner-icon"><i class="fas fa-users"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">TEAM</div>
+                            <div class="card-desc">Hiring CTO & CFO. Cross-border expertise. BlackBerry DNA.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('yellow')" style="--card-color: var(--neon-yellow)">
+                        <div class="corner-icon"><i class="fas fa-road"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">ROADMAP</div>
+                            <div class="card-desc">Community → Software → Hardware. Productivity OS for existing watches first.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('orange')" style="--card-color: var(--neon-orange)">
+                        <div class="corner-icon"><i class="fas fa-chart-line"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">GLOBAL STRATEGY</div>
+                            <div class="card-desc">India HQ, Canada R&D. Waterloo bridge. SR&ED grants exploration.</div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card" onclick="openPhase('grey')" style="--card-color: var(--neon-grey)">
+                        <div class="corner-icon"><i class="fas fa-handshake"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">FUNDING</div>
+                            <div class="card-desc">Pre-seed: ₹12 Cr for 9%. Angels with BlackBerry era affinity.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" onclick="openPhase('white')" style="--card-color: var(--neon-white); grid-column: span 2;">
+                        <div class="corner-icon"><i class="fas fa-brain"></i></div>
+                        <div class="card-content">
+                            <div class="card-title">PHILOSOPHY</div>
+                            <div class="card-desc">A philosophy company that ships hardware. Fighting the distraction economy.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-link">
+                <a href="https://byb-resume.vercel.app" target="_blank">Founder/CEO - Bharath BholeY</a>
+            </div>
+
+            <div class="detail-overlay" id="detail-overlay">
+                <div class="overlay-header">
+                    <div class="close-btn" onclick="closePhase()"><i class="fas fa-times"></i></div>
+                    <div class="overlay-title" id="overlay-title">DETAILS</div>
+                </div>
+                <div class="overlay-body" id="overlay-body"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // Content Data
+        const contentData = {
+            red: {
+                title: "ONE MINUTE PITCH",
+                hex: "var(--neon-red)",
+                html: `
+                    <h2>Executive Summary</h2>
+                    <p>IPNOTEC is a deep-tech venture building the post-smartphone computing layer.</p>
+                    <div class="highlight-box">
+                        <strong>THE PROBLEM:</strong> Smartphones are productivity liabilities. The current OS model thrives on distraction.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>THE SOLUTION:</strong> A wrist-based, phoneless OS built on QNX foundation.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>THE GOAL:</strong> Restore human intent through deterministic, real-time interfaces.
+                    </div>
+                    <p style="text-align:center; color:var(--neon-red); font-weight:700; margin-top:30px; font-size:12px; letter-spacing:2px;">
+                        FROM NOTHING COMES EVERYTHING
+                    </p>`
+            },
+            violet: {
+                title: "VISION",
+                hex: "var(--neon-violet)",
+                html: `
+                    <h2>Core Thesis: Phoneless-First</h2>
+                    <p>We are reclaiming human attention from the notification economy.</p>
+                    <ul>
+                        <li><strong>Intentionality:</strong> Interaction driven by human need, not app pings.</li>
+                        <li><strong>Sovereignty:</strong> Personal data stays local, private, and secure.</li>
+                        <li><strong>Determinism:</strong> Predictable, high-speed responses for critical tasks.</li>
+                        <li><strong>Minimalism:</strong> Reduce cognitive load, maximize focus.</li>
+                    </ul>
+                    <p>This isn't just another wearable. It's a paradigm shift in human-computer interaction.</p>`
+            },
+            indigo: {
+                title: "TECHNOLOGY",
+                hex: "var(--neon-indigo)",
+                html: `
+                    <h2>QNX Foundation</h2>
+                    <p>We leverage BlackBerry QNX for mission-critical reliability in a consumer wearable:</p>
+                    <div class="highlight-box">
+                        <strong>Microkernel Architecture:</strong> Fault isolation for safety-critical tasks. One component failure doesn't crash the system.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Power Efficiency:</strong> Built for low-overhead, long-lifecycle hardware. Perfect for all-day wrist wear.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Security:</strong> Built-in protection for personal data sovereignty. Military-grade security in a consumer device.
+                    </div>
+                    <p>The same technology that powers automotive systems, medical devices, and nuclear plants.</p>`
+            },
+            green: {
+                title: "ARCHITECTURE",
+                hex: "var(--neon-green)",
+                html: `
+                    <h2>System Stack</h2>
+                    <div class="highlight-box">
+                        <strong>Layer 1: QNX Neutrino RTOS</strong><br>
+                        The hard real-time core. Milliseconds matter.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Layer 2: QNX Application Services</strong><br>
+                        Reliable middleware for consistent performance.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Layer 3: Intent UI</strong><br>
+                        Minimalist, high-intent wrist-interface. No scrolling, just doing.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Layer 4: Human Intent Engine</strong><br>
+                        Contextual signal filtering. Understands what matters now.
+                    </div>
+                    <p>A vertical stack optimized for focus, not features.</p>`
+            },
+            blue: {
+                title: "TEAM",
+                hex: "var(--neon-blue)",
+                html: `
+                    <h2>Critical Hires</h2>
+                    <p>We're building a team that believes in the philosophy first.</p>
+                    <div class="highlight-box">
+                        <strong>The CTO:</strong> Must believe in "Wrist-First" computing. Experience with RTOS and embedded systems.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>The CFO:</strong> Must understand cross-border operations (India-Canada) and grant funding strategies.
+                    </div>
+                    <p>We hire for philosophy alignment first, skill second. Everyone must understand we're fighting distraction.</p>
+                    <p><strong>Current:</strong> Founder-led with deep expertise in real-time systems and product philosophy.</p>`
+            },
+            yellow: {
+                title: "ROADMAP",
+                hex: "var(--neon-yellow)",
+                html: `
+                    <h2>Execution Order</h2>
+                    <p style="font-size:18px; color:var(--neon-yellow); text-align:center; font-weight:700;">
+                        1. COMMUNITY → 2. SOFTWARE → 3. HARDWARE
+                    </p>
+                    <div class="highlight-box">
+                        <strong>Phase 1: Community (Now)</strong><br>
+                        Build the "Productivity OS" philosophy community. Early adopters, developers, believers.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Phase 2: Software (6-12 months)</strong><br>
+                        Productivity OS for existing smartwatches. Prove the interface before building hardware.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Phase 3: Hardware (18-24 months)</strong><br>
+                        Custom hardware optimized for QNX and our interface. Vertical integration.
+                    </div>
+                    <p>We will NOT build hardware first. Philosophy must be proven in software.</p>`
+            },
+            orange: {
+                title: "GLOBAL STRATEGY",
+                hex: "var(--neon-orange)",
+                html: `
+                    <h2>India-Canada Bridge</h2>
+                    <p>Anchoring the vision at the birthplace of real-time systems.</p>
+                    <div class="highlight-box">
+                        <strong>India HQ:</strong> Software development, community building, revenue operations.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Canada R&D:</strong> Waterloo-based hardware engineering and QNX expertise.
+                    </div>
+                    <div class="highlight-box">
+                        <strong>Strategic Alignment:</strong> Exploring the "Next Mobile Era" with BlackBerry leadership.
+                    </div>
+                    <p>Building a bridge between India's deep-tech talent and Waterloo's RTOS legacy.</p>`
+            },
+            grey: {
+                title: "FUNDING",
+                hex: "var(--neon-grey)",
+                html: `
+                    <h2>Smart Capital</h2>
+                    <p>We're not chasing generic VCs. We're looking for believers.</p>
+                    <div class="highlight-box" style="text-align:center; font-size:16px;">
+                        <strong>PRE-SEED ASK:</strong><br>
+                        ₹12 Crore for 9% Equity
+                    </div>
+                    <p><strong>Target Investors:</strong></p>
+                    <ul>
+                        <li>Angels who loved the BlackBerry era</li>
+                        <li>Deep-tech focused funds</li>
+                        <li>Productivity tool investors</li>
+                        <li>Hardware-meets-software visionaries</li>
+                    </ul>
+                    <p>The money builds the bridge: India HQ setup, Canada R&D residency, and initial team.</p>`
+            },
+            white: {
+                title: "PHILOSOPHY",
+                hex: "var(--neon-white)",
+                html: `
+                    <h2>The Core Belief</h2>
+                    <p>IPNOTEC is not a gadget company.</p>
+                    <div class="highlight-box" style="border-left-color: white; font-size:16px;">
+                        It is a philosophy company that ships hardware.
+                    </div>
+                    <p>We are fighting the distraction economy. We believe:</p>
+                    <ul>
+                        <li>Technology should serve human intent, not capture attention</li>
+                        <li>The wrist is the right place for glanceable, intentional computing</li>
+                        <li>Real-time responsiveness builds trust between human and machine</li>
+                        <li>From nothing (no distractions) comes everything (deep productivity)</li>
+                    </ul>
+                    <p style="text-align:center; margin-top:30px;">
+                        We're bringing back focus.<br>
+                        We're bringing back intent.<br>
+                        We're building the post-smartphone era.
+                    </p>`
+            }
+        };
+
+        // DOM Elements
+        const deviceFrame = document.getElementById('device-frame');
+        const detailOverlay = document.getElementById('detail-overlay');
+        const overlayTitle = document.getElementById('overlay-title');
+        const overlayBody = document.getElementById('overlay-body');
+        const ip1 = document.getElementById('ip1');
+        const logoV = document.querySelector('.logo-v');
+        const ip2 = document.getElementById('ip2');
+        const led1 = document.getElementById('led-1');
+        const led2 = document.getElementById('led-2');
+
+        // Logo Animation State
+        let clickCount = 0;
+        let lastColor = "white";
+
+        function openPhase(colorKey) {
+            const data = contentData[colorKey];
+            
+            // Logo Animation Logic
+            clickCount++;
+            const states = clickCount % 3;
+            
+            // Reset all to white first
+            ip1.style.color = "white";
+            ip1.style.textShadow = "none";
+            logoV.style.color = "white";
+            logoV.style.textShadow = "none";
+            ip2.style.color = "white";
+            ip2.style.textShadow = "none";
+            
+            // Apply color based on state
+            if (states === 1) {
+                // First IP colored
+                ip1.style.color = data.hex;
+                ip1.style.textShadow = `0 0 15px ${data.hex}`;
+            } else if (states === 2) {
+                // V colored
+                logoV.style.color = data.hex;
+                logoV.style.textShadow = `0 0 15px ${data.hex}`;
+            } else {
+                // Second IP colored
+                ip2.style.color = data.hex;
+                ip2.style.textShadow = `0 0 15px ${data.hex}`;
+            }
+            
+            lastColor = data.hex;
+
+            // 1. Set Content
+            overlayTitle.innerText = data.title;
+            overlayTitle.style.color = data.hex;
+            overlayTitle.style.textShadow = `0 0 20px ${data.hex}`;
+            
+            overlayBody.innerHTML = data.html;
+            overlayBody.style.setProperty('--active-color', data.hex);
+
+            // 2. Animate Frame GLOW
+            deviceFrame.style.boxShadow = `0 0 80px ${data.hex}80, inset 0 0 40px rgba(255,255,255,0.1)`;
+            deviceFrame.style.borderColor = data.hex;
+
+            // 3. Change LED Colors
+            led1.style.backgroundColor = data.hex;
+            led1.style.boxShadow = `0 0 15px ${data.hex}`;
+            led2.style.backgroundColor = data.hex;
+            led2.style.boxShadow = `0 0 15px ${data.hex}`;
+
+            // 4. Open Overlay
+            detailOverlay.classList.add('active');
+        }
+
+        function closePhase() {
+            detailOverlay.classList.remove('active');
+
+            // Reset to Default State
+            setTimeout(() => {
+                // Reset Frame
+                deviceFrame.style.boxShadow = `0 0 80px rgba(0, 0, 0, 0.9), inset 0 0 40px rgba(255, 255, 255, 0.08)`;
+                deviceFrame.style.borderColor = "rgba(255, 255, 255, 0.15)";
+                
+                // Reset LEDs (but keep last color for logo)
+                led1.style.backgroundColor = lastColor;
+                led1.style.boxShadow = `0 0 15px ${lastColor}`;
+                led2.style.backgroundColor = lastColor;
+                led2.style.boxShadow = `0 0 15px ${lastColor}`;
+            }, 300);
+        }
+
+        // Clock Logic
+        setInterval(() => {
+            const now = new Date();
+            let hours = now.getHours();
+            let mins = now.getMinutes();
+            let ampm = hours >= 12 ? 'PM' : 'AM';
+            hours = hours % 12 || 12;
+            mins = mins < 10 ? '0'+mins : mins;
+            document.getElementById('clock').innerText = `${hours}:${mins} ${ampm}`;
+        }, 1000);
+
+        // Initialize with red
+        openPhase('red');
+        closePhase(); // Close it to show main screen
+
+    </script>
+</body>
+</html>
